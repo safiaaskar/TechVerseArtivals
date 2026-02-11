@@ -1,0 +1,43 @@
+﻿@model IEnumerable<FinalProject.Models.Entities.Article>
+@{
+    ViewData["Title"] = "All Articles";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">📝 All Articles</h2>
+    
+    <p>
+        <a class="btn btn-primary mb-3" asp-action="Create">➕ Create New Article</a>
+        <a class="btn btn-secondary mb-3" asp-action="Archived">📦 Archived Articles</a>
+        
+    </p>
+    <div class="row">
+        @foreach (var article in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="@Url.Content(article.Image)" class="card-img-top" alt="@article.Name" style="height: 250px; width: 100%; object-fit: contain; background-color: #f8f9fa; padding:10px; border-bottom:1px solid #ddd;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@article.Name</h5>
+                        <p class="card-text">
+                            👨‍💻 Author: @article.AuthorName <br />
+                            📅 Published: @article.PublishDate.ToShortDateString() <br />
+                            🏢 Department: @article.Topic?.Department?.Name <br />
+                            📂 Topic: @article.Topic?.Name
+                        </p>
+                        <a asp-controller="Article" asp-action="GetById" asp-route-id="@article.Id" class="btn btn-sm btn-info">🔍 Details</a>
+                        <a asp-controller="Article" asp-action="Edit" asp-route-id="@article.Id" class="btn btn-sm btn-warning">✏️ Edit</a>
+                        <a class="btn btn-sm btn-secondary" asp-action="Archive" asp-route-id="@article.Id">📦 Archive</a>
+                        <a asp-action="Delete" asp-route-id="@article.Id" class="btn btn-danger btn-sm"
+                           onclick="return confirm('⚠️ Are you sure you want to delete this article?');">
+                            ❌ Delete
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,15 @@
+﻿@model FinalProject.Models.Entities.Topic
+
+@{
+    ViewData["Title"] = "Topic Details";
+}
+
+<h2>Topic Details</h2>
+
+<div>
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Department:</strong> @Model.Department?.Name</p>
+    <p><strong>Articles Count:</strong> @Model.CountOfArticles</p>
+</div>
+
+<a asp-action="GetAll" class="btn btn-secondary">⬅️ Back</a>

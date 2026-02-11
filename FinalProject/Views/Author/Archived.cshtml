@@ -1,0 +1,42 @@
+﻿@model IEnumerable<FinalProject.Models.Entities.Author>
+@{
+    ViewData["Title"] = "Archived Authors";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">📦 Archived Authors</h2>
+    <a class="btn btn-secondary mb-3" asp-action="GetAll">⬅️ Back to Active Authors</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Articles</th>
+                <th>Restore</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var author in Model)
+            {
+                <tr>
+                    <td>@author.Name</td>
+                    <td>@author.Age</td>
+                    <td>@author.Department?.Name</td>
+                    <td>@author.CountOfArticles</td>
+                    <td>
+                        <a class="btn btn-success btn-sm" asp-action="Restore" asp-route-id="@author.Id">
+                            🔄 Restore
+                        </a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@author.Id">
+                            ❌ Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

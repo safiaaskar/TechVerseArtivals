@@ -1,0 +1,55 @@
+﻿@model IEnumerable<FinalProject.Models.Entities.Article>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container text-center mt-5">
+    <!-- Hero Section -->
+    <div class="hero text-center p-5 rounded shadow-sm my-4">
+        <h1 class="display-4 fw-bold">Welcome to <span class="text-primary">TechVerse</span></h1>
+        <p class="lead">Explore the latest articles in AI, Programming, Networking, and more 🚀</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Article" asp-action="GetAll">Explore Articles</a>
+    </div>
+
+    <!-- Latest Articles -->
+    <h2 class="mt-5 mb-4">Latest Articles</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var article in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <img src="@Url.Content(string.IsNullOrEmpty(article.Image) ? "/images/default.jpg" : article.Image)"
+                             class="card-img-top" alt="@article.Name" style="height: 250px; width: 100%; object-fit: contain; background-color: #f8f9fa; padding:10px; border-bottom:1px solid #ddd;" />
+
+                        <div class="card-body">
+                            <h5 class="card-title">@article.Name</h5>
+                            <p class="card-text">
+                                👨‍💻 Author: @article.AuthorName <br />
+                                📅 Published: @article.PublishDate.ToShortDateString() <br />
+                                🏢 Department: @article.Topic?.Department?.Name <br />
+                                📂 Topic: @article.Topic?.Name
+                            </p>
+                            <p class="card-text text-truncate" style="max-height: 60px;">
+                                @article.Body
+                            </p>
+                            <a asp-controller="Article"
+                               asp-action="GetById"
+                               asp-route-id="@article.Id"
+                               class="btn btn-sm btn-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            🚀 No articles available yet. <a asp-controller="Article" asp-action="Create">Create the first one</a>!
+        </div>
+    }
+</div>
+

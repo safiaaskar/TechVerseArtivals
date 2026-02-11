@@ -1,0 +1,72 @@
+﻿@using FinalProject.Models.Entities
+@model FinalProject.Models.ViewModel.ArticleModel.ArticleModel
+
+@{
+    ViewData["Title"] = "Create Article";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">➕ Create New Article</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="shadow-sm p-4 rounded">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Article.Name" class="form-label"></label>
+            <input asp-for="Article.Name" class="form-control" />
+            <span asp-validation-for="Article.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Article.PublishDate" class="form-label"></label>
+            <input asp-for="Article.PublishDate" type="date" class="form-control" value="@(Model.Article.PublishDate == default(DateTime) ? "" : Model.Article.PublishDate.ToString("yyyy-MM-dd"))" />
+            <span asp-validation-for="Article.PublishDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageFile" class="form-label">Upload Image</label>
+            <input asp-for="ImageFile" type="file" class="form-control" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Article.Body" class="form-label">Article</label>
+            <textarea asp-for="Article.Body" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Article.Body" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Article.AuthorId" class="form-label">Author</label>
+            <select asp-for="Article.AuthorId"
+                    class="form-select"
+                    asp-items="@(new SelectList(Model.Authors, "Id", "Name"))">
+                <option value="">-- Select Author --</option>
+            </select>
+            <span asp-validation-for="Article.AuthorId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Article.DepartmentId" class="form-label">Department</label>
+            <select asp-for="Article.DepartmentId" class="form-select" asp-items="@(new SelectList(Model.Departments, "Id", "Name"))">
+                <option value="">-- Select Department --</option>
+            </select>
+            <span asp-validation-for="Article.DepartmentId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Article.TopicId" class="form-label">Topic</label>
+            <select asp-for="Article.TopicId" class="form-select" asp-items="@(new SelectList(Model.Topics, "Id", "Name"))">
+                <option value="">-- Select Topic --</option>
+            </select>
+            <span asp-validation-for="Article.AuthorId" class="text-danger"></span>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+        <a asp-action="GetAll" class="btn btn-secondary">⬅️ Back</a>
+    </form>
+</div>
+
+

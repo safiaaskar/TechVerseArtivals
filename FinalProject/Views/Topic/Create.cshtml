@@ -1,0 +1,31 @@
+﻿@model FinalProject.Models.Entities.Topic
+
+@{
+    ViewData["Title"] = "Create Topic";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+<h2 class="mb-4 text-center">➕Create Topic</h2>
+
+<form asp-action="Create" method="post" class="shadow-sm p-4 rounded" >
+    <div class="form-group mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Departments, "Id", "Name"))">
+            <option value="">-- Select Department --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">💾 Save</button>
+    <a asp-action="GetAll" class="btn btn-secondary">⬅️ Back</a>
+</form>
+</div>

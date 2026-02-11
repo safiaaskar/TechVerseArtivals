@@ -1,0 +1,44 @@
+﻿@model IEnumerable<FinalProject.Models.Entities.Topic>
+@{
+    ViewData["Title"] = "Topics";
+    Layout = "_Layout";
+}
+
+<h2 class="mb-4 text-center">📊 All Topics</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">➕ Add New Topic</a> 
+<a class="btn btn-secondary mb-3" asp-action="Archived">📦 Archived Topics</a>
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Articles Count</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var topic in Model)
+    {
+        <tr>
+            <td>@topic.Name</td>
+            <td>@topic.Department?.Name</td>
+            <td>@topic.CountOfArticles</td>
+            <td>
+                <a class="btn btn-info btn-sm" asp-action="GetById" asp-route-id="@topic.Id">🔍 Details</a>
+                <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@topic.Id">✏️ Edit</a>
+                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@topic.Id">🗑️ Delete</a>
+                @if (!topic.IsArchived)
+                {
+                    <a class="btn btn-secondary btn-sm" asp-action="Archive" asp-route-id="@topic.Id">📥 Archive</a>
+                }
+                else
+                {
+                    <a class="btn btn-success btn-sm" asp-action="Restore" asp-route-id="@topic.Id">♻️ Restore</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

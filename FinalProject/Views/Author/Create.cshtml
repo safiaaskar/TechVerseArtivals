@@ -1,0 +1,41 @@
+﻿@model FinalProject.Models.Entities.Author
+@{
+    ViewData["Title"] = "Create Author";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">➕ Create Author</h2>
+    <form asp-action="Create" method="post" class="shadow-sm p-4 rounded">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BD" class="form-label"></label>
+            <input asp-for="BD" type="date" class="form-control" />
+            <span asp-validation-for="BD" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label"></label>
+            <select asp-for="Gender" class="form-select" asp-items="Html.GetEnumSelectList<FinalProject.Models.Entities.Gender>()"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Salary" class="form-label"></label>
+            <input asp-for="Salary" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="DepartmentId" class="form-label">Department</label>
+            <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments"></select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+        <a asp-action="GetAll" class="btn btn-secondary">⬅️ Back</a>
+    </form>
+</div>

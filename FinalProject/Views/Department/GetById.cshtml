@@ -1,0 +1,17 @@
+﻿@model FinalProject.Models.Entities.Department
+@{
+    ViewData["Title"] = "Department Details";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">🏢 Department Details</h2>
+    <ul class="list-group">
+        <li class="list-group-item"><b>Name:</b> @Model.Name</li>
+        <li class="list-group-item"><b>Manager:</b> @Model.Manager?.Name</li>
+        <li class="list-group-item"><b>Authors:</b> @Model.Authors?.Count</li>
+        <li class="list-group-item"><b>Topics:</b> @Model.Topics?.Count</li>
+        <li class="list-group-item"><b>Articles:</b> @Model.CountOfArticles</li>
+    </ul>
+    <a asp-action="GetAll" class="btn btn-secondary mt-3">⬅️ Back</a>
+</div>

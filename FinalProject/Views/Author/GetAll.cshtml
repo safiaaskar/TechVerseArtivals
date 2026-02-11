@@ -1,0 +1,39 @@
+﻿@model IEnumerable<FinalProject.Models.Entities.Author>
+@{
+    ViewData["Title"] = "All Authors";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">👨‍💻 All Authors</h2>
+    <a class="btn btn-primary mb-3" asp-action="Create">➕ Add New Author</a>
+    <a class="btn btn-secondary mb-3" asp-action="Archived">📦 Archived Authors</a>
+
+    <div class="row">
+        @foreach (var author in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@author.Name</h5>
+                        <p class="card-text">
+                            🎂 Age: @author.Age <br />
+                            🏠 Address: @author.Address <br />
+                            ⚧ Gender: @author.Gender <br />
+                            💰 Salary: @author.Salary <br />
+                            🏢 Department: @author.Department?.Name <br />
+                            ✍️ Articles: @author.CountOfArticles
+                        </p>
+                        <a class="btn btn-sm btn-info" asp-action="GetById" asp-route-id="@author.Id">🔍 Details</a>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@author.Id">✏️ Edit</a>
+                        <a class="btn btn-sm btn-secondary" asp-action="Archive" asp-route-id="@author.Id">📦 Archived</a>
+                        <a asp-action="Delete" asp-route-id="@author.Id" class="btn btn-danger btn-sm"
+                           onclick="return confirm('⚠️ Are you sure you want to delete this author?');">
+                            ❌ Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

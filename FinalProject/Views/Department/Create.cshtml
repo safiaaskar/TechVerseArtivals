@@ -1,0 +1,29 @@
+﻿@model FinalProject.Models.Entities.Department
+@{
+    ViewData["Title"] = "Create Department";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">➕ Create Department</h2>
+    <form asp-action="Create" method="post" class="shadow-sm p-4 rounded">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label>Manager</label>
+            <select asp-for="ManagerId" class="form-control" asp-items="ViewBag.Authors">
+                <option value="">-- Select Manager --</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CreationDate" class="form-label">CreationDate</label>
+            <input asp-for="CreationDate" type="date" class="form-control">
+            <span asp-validation-for="CreationDate" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+        <a asp-action="GetAll" class="btn btn-secondary">⬅️ Back</a>
+    </form>
+</div>
